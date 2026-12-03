@@ -23,7 +23,7 @@ scripts/new-list.sh -t "Note Apps" -d "Applications for writing and organizing p
 
 Other ways to start:
 
-- **GitHub "Use this template" button**: turn on *Settings → General → Template repository* for this repo. Then make a repo from it, clone that repo, and run `scripts/new-list.sh --in-place`.
+- **GitHub "Use this template" button**: click **Use this template → Create a new repository** at the top of this page and name the new repo `awesome-name-of-list`. Clone it, run `scripts/new-list.sh --in-place`, then commit and push the result. `--in-place` doesn't commit for you.
 - **By hand**: copy the files, replace every `{{PLACEHOLDER}}`, move `scripts/workflows/*.yml` to `.github/workflows/`, and delete `.github/README.md` and `scripts/`.
 
 Run `scripts/new-list.sh --help` to see every option.
