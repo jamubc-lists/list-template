@@ -40,7 +40,7 @@ Run `scripts/new-list.sh --help` to see every option.
 
 | File | Purpose |
 | --- | --- |
-| `readme.md` | The list: heading with the Awesome badge, description, Contents, categories, an optional Comparison table, Related, Contributing and Footnotes. |
+| `readme.md` | The list: heading with the Awesome badge, description, Contents, categories, an optional Comparison table, an optional Related section, Contributing and Footnotes. |
 | `contributing.md` | Contribution guidelines with the entry format. Required by the awesome guidelines. |
 | `code-of-conduct.md` | Short code of conduct that adopts the Contributor Covenant. |
 | `license` | CC0 1.0. The awesome guidelines strongly recommend it, and they don't accept code licenses like MIT. |

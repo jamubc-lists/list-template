@@ -39,9 +39,9 @@
 
 ## Related
 
-<!-- Other lists and resources just outside the scope of this one. -->
+<!-- Optional: other lists and resources just outside the scope of this one. Delete the section (and its Contents link) if there are none. -->
 
-- [Awesome](https://github.com/sindresorhus/awesome#readme) - Curated lists of awesome lists.
+- [Neighbouring List](https://example.org/related) - Short, objective description of a related list or resource.
 
 ## Contributing
 

@@ -17,6 +17,7 @@ Turn the list above into an awesome list using the template at https://github.co
    - Sort the items into a few sensible categories. Use a single category if there are only a few items. Keep `Contents` in sync with the headings.
    - Write each entry as `- [Name](Link) - Description.`. Base the description on the notes, keep it short and objective, start it uppercase and end it with a period. If an item has no link, find its official page. If you can't find one, ask.
    - Include the Comparison section only if the notes give comparable details for several items. Choose columns that fit the topic, add a final Verdict column for the author's opinions from the notes, and mark the clear favourite, if any, with **My pick.** Otherwise delete the section and its `Contents` link.
+   - Include the Related section only for lists or resources the notes name that sit just outside this list's topic. Otherwise delete the section and its `Contents` link.
    - If the notes say how the items were tested or chosen, say so in one line under the description.
 3. Remove the leftover `<!-- -->` hint comments and anything left from the examples.
 4. Run `npx awesome-lint` and fix every error.
