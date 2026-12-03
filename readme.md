@@ -31,11 +31,11 @@
 
 <!-- Optional: a side-by-side of the entries you tested. Rename or drop columns to fit the topic. Delete the section (and its Contents link) if you don't need it. -->
 
-| Name | Pricing | Open Source | Platforms | Verdict |
-| --- | --- | --- | --- | --- |
-| [Example Tool](https://example.com) | Free | Yes | Web, Linux, macOS | **My pick.** Best overall. |
-| [Another Tool](https://example.org) | Freemium | No | Web | Good if you need X. |
-| [Third Tool](https://example.net) | Paid | No | Windows | Polished, but expensive. |
+| Name         | Pricing  | Open Source | Platforms         | Verdict                    |
+| ------------ | -------- | ----------- | ----------------- | -------------------------- |
+| Example Tool | Free     | Yes         | Web, Linux, macOS | **My pick.** Best overall. |
+| Another Tool | Freemium | No          | Web               | Good if you need X.        |
+| Third Tool   | Paid     | No          | Windows           | Polished, but expensive.   |
 
 ## Related
 

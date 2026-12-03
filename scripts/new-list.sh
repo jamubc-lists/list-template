@@ -80,11 +80,9 @@ slugify() {
 
 detect_owner() {
 	local o=""
-	if command -v gh >/dev/null 2>&1; then
+	o="$(git -C "$TEMPLATE_DIR" remote get-url origin 2>/dev/null | perl -ne 'print $1 if m{github\.com[:/]([^/]+)/}' || true)"
+	if [ -z "$o" ] && command -v gh >/dev/null 2>&1; then
 		o="$(gh api user --jq .login 2>/dev/null || true)"
-	fi
-	if [ -z "$o" ]; then
-		o="$(git -C "$TEMPLATE_DIR" remote get-url origin 2>/dev/null | perl -ne 'print $1 if m{github\.com[:/]([^/]+)/}' || true)"
 	fi
 	printf '%s' "$o"
 }
@@ -156,15 +154,20 @@ if [ "$IN_PLACE" -eq 0 ]; then
 	git init -q -b main 2>/dev/null || { git init -q && git checkout -q -b main; }
 	git add -A
 	git commit -q -m "Initial commit" || echo "note: could not commit (is git user.name/user.email set?)"
+	# awesome-lint needs a GitHub remote that main tracks, even before the repository is published.
+	git remote add origin "https://github.com/$OWNER/$NAME.git"
+	git config branch.main.remote origin
+	git config branch.main.merge refs/heads/main
 fi
 
 if [ "$CREATE" -eq 1 ]; then
 	command -v gh >/dev/null 2>&1 || die "--create needs the GitHub CLI (gh)"
 	[ "$IN_PLACE" -eq 0 ] || die "--create only works when copying to a new directory"
-	gh repo create "$OWNER/$NAME" --public --source . --push \
+	gh repo create "$OWNER/$NAME" --public \
 		--description "$DESCRIPTION" --homepage "https://github.com/$OWNER/$NAME#readme"
 	# shellcheck disable=SC2086 # TOPIC_FLAGS is a list of flags
 	gh repo edit "$OWNER/$NAME" $TOPIC_FLAGS
+	git push -q -u origin main
 fi
 
 remaining="$(grep -rnE '\{\{[A-Z_]+\}\}' --include='*.md' . 2>/dev/null || true)"
@@ -181,8 +184,9 @@ DONE
 if [ "$CREATE" -eq 0 ]; then
 	cat <<DONE
   4. Publish (the description and topics are what the lists index uses):
-       gh repo create $OWNER/$NAME --public --source . --push --description "$DESCRIPTION" --homepage "https://github.com/$OWNER/$NAME#readme"
+       gh repo create $OWNER/$NAME --public --description "$DESCRIPTION" --homepage "https://github.com/$OWNER/$NAME#readme"
        gh repo edit $OWNER/$NAME$TOPIC_FLAGS
+       git push -u origin main
 DONE
 fi
 if [ ${#CATEGORY_TOPICS[@]} -eq 0 ]; then
