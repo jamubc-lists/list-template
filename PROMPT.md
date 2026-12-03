@@ -12,7 +12,7 @@
 
 Turn the list above into an awesome list using the template at https://github.com/jamubc/my-lists-template. Copy the "Item" block once per item; every field except Name is optional.
 
-1. Clone the template and run `scripts/new-list.sh -y -t "<Title>" -d "<Description>"` from it. If no description is given, write a one-sentence, objective description of the topic (not of the list) and use that.
+1. Clone the template and run `scripts/new-list.sh -y -t "<Title>" -d "<Description>" -k "<category>"` from it. If no description is given, write a one-sentence, objective description of the topic (not of the list) and use that. For the category, choose one short, broad, lowercase GitHub topic for the subject (such as `ai`, `self-hosted`, `productivity` or `dev-tools`), reusing a category the user's other lists already have when one fits.
 2. In the new list's `readme.md`, replace all the example content with the items:
    - Sort the items into a few sensible categories. Use a single category if there are only a few items. Keep `Contents` in sync with the headings.
    - Write each entry as `- [Name](Link) - Description.`. Base the description on the notes, keep it short and objective, start it uppercase and end it with a period. If an item has no link, find its official page. If you can't find one, ask.
@@ -21,4 +21,4 @@ Turn the list above into an awesome list using the template at https://github.co
 3. Remove the leftover `<!-- -->` hint comments and anything left from the examples.
 4. Run `npx awesome-lint` and fix every error.
 5. Never invent facts, prices or links. If the notes don't say something, leave it out.
-6. Show the final `readme.md` and say where the list was created. Ask the user for feedback, and offer to publish it for them.
+6. Show the final `readme.md` and say where the list was created. Ask the user for feedback, and offer to publish it for them. To publish, use the `gh` commands the script printed, so the repository gets its description and topics.

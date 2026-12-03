@@ -25,14 +25,14 @@ cd my-lists-template
 # Prompts for the title, description, etc. and creates ../awesome-note-apps as a fresh git repo
 scripts/new-list.sh -t "Note Apps" -d "Applications for writing and organizing personal notes."
 
-# Or create the GitHub repo, push it and set the awesome topics in the same step (needs the gh CLI)
-scripts/new-list.sh -t "Note Apps" -d "Applications for writing and organizing personal notes." --create
+# Or also file it under category topics, create the GitHub repo and push it (needs the gh CLI)
+scripts/new-list.sh -t "Note Apps" -d "Applications for writing and organizing personal notes." -k "productivity, writing" --create
 ```
 
 Other ways to start:
 
 - **GitHub "Use this template" button**: click **Use this template → Create a new repository** at the top of this page and name the new repo `awesome-name-of-list`. Clone it, run `scripts/new-list.sh --in-place`, then commit and push the result. `--in-place` doesn't commit for you.
-- **By hand**: copy the files, replace every `{{PLACEHOLDER}}`, move `scripts/workflows/*.yml` to `.github/workflows/`, and delete `.github/README.md`, `PROMPT.md` and `scripts/`.
+- **By hand**: copy the files, replace every `{{PLACEHOLDER}}`, move `scripts/workflows/*.yml` to `.github/workflows/`, and delete `.github/README.md`, `PROMPT.md`, `scripts/` and `index/`.
 
 Run `scripts/new-list.sh --help` to see every option.
 
@@ -48,10 +48,37 @@ Run `scripts/new-list.sh --help` to see every option.
 | `scripts/workflows/links.yml` | Checks links on pull requests and weekly, and opens an issue when links break. |
 | `.github/ISSUE_TEMPLATE/` | Forms for suggesting an entry and reporting an outdated entry. |
 | `.github/pull_request_template.md` | Checklist for contributors. |
-| `scripts/new-list.sh` | Bootstrap script. It is template-only and removed from new lists. |
+| `scripts/new-list.sh` | Bootstrap script for a new list. It is template-only and removed from new lists. |
+| `scripts/new-index.sh`, `index/` | Bootstrap script and files for the self-updating index of all your lists. See [Organizing Many Lists](#organizing-many-lists). Template-only. |
 | `PROMPT.md` | Fill-in prompt for creating a list with an AI agent. It is template-only and removed from new lists. |
 
 The workflows live in `scripts/workflows/` so they don't run in the template repo. The bootstrap script copies them into `.github/workflows/` of each new list. If you set up a list by hand, move them there yourself. As a safeguard, they also skip themselves while `.github/README.md` exists.
+
+## Organizing Many Lists
+
+Each list is its own repository, named `awesome-<topic>`, and lists are grouped with **GitHub topics**, not folders. Keeping them all under one GitHub user or organization (a dedicated organization works well) lets one index cover them.
+
+**Topics are set automatically.** `scripts/new-list.sh -k "ai, chatbots" --create` gives the repository the topics `awesome`, `awesome-list`, `ai` and `chatbots`, and sets its description to the list's description. Without `--create`, the script prints the exact `gh` commands that do the same. The lint workflow warns if a published list is missing its description, the `awesome-list` topic or a category topic.
+
+- `awesome-list` marks the repository as a list.
+- Every other topic except `awesome` is a **category**. Use one for a tidy index; a list with several category topics appears in several sections.
+- To re-file a list, change its topics on GitHub. No files move.
+
+**The index builds itself.** Run this once per user or organization:
+
+```sh
+scripts/new-index.sh -o your-org --create
+```
+
+That creates `your-org/lists`, whose readme is generated every day by a GitHub Action:
+
+- Each public `awesome-list` repository appears as `- [Awesome Name](link#readme) - Description.`, with the name taken from the list's own heading and the description from the repository.
+- Lists are grouped into one section per category topic, alphabetically, with `Other` (no category topic) and `Archived` (archived repositories) at the end.
+- Forks, template repositories, private repositories and the index itself are skipped.
+- `index.config.json` renames headings (`"ai": "AI"`) and hides lists (`"exclude": ["awesome-old-list"]`).
+- Everything in the index readme outside the `<!-- index:start -->` and `<!-- index:end -->` markers is yours to edit.
+
+Because every list is created the same way, every entry in the index has the same shape, with no extra work.
 
 ## Placeholders
 

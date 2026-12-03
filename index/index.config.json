@@ -1,0 +1,8 @@
+{
+  "categoryNames": {
+    "ai": "AI",
+    "dev-tools": "Developer Tools",
+    "self-hosted": "Self-Hosted"
+  },
+  "exclude": []
+}
