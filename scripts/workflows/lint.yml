@@ -26,6 +26,20 @@ jobs:
             echo "::error::Template placeholders are still present. Run scripts/new-list.sh or replace them by hand."
             exit 1
           fi
+      - name: Check repository description and topics
+        # The lists index groups lists by their topics and shows the repository description.
+        if: hashFiles('.github/README.md') == ''
+        env:
+          DESCRIPTION: ${{ github.event.repository.description }}
+          TOPICS: ${{ join(github.event.repository.topics, ' ') }}
+        run: |
+          [ -n "$DESCRIPTION" ] || echo "::warning::This repository has no description. Set it to the list's one-sentence description: gh repo edit --description \"...\""
+          case " $TOPICS " in
+            *" awesome-list "*) ;;
+            *) echo "::warning::This repository is missing the awesome-list topic: gh repo edit --add-topic awesome --add-topic awesome-list" ;;
+          esac
+          categories="$(printf '%s\n' $TOPICS | grep -vxE 'awesome|awesome-list' || true)"
+          [ -n "$categories" ] || echo "::warning::This repository has no category topics, so the lists index will file it under Other: gh repo edit --add-topic <category>"
       - name: awesome-lint
         if: hashFiles('.github/README.md') == ''
         run: npx awesome-lint

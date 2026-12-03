@@ -5,7 +5,7 @@
 #   scripts/new-list.sh                          # asks for everything, creates ../awesome-<slug>
 #   scripts/new-list.sh -t "Note Apps" -d "Applications for writing and organizing notes."
 #   scripts/new-list.sh -t "Note Apps" --in-place   # turn this checkout into the list
-#   scripts/new-list.sh -t "Note Apps" --create     # also create + push the GitHub repo (needs gh)
+#   scripts/new-list.sh -t "Note Apps" -k "productivity, writing" --create   # also create + push the GitHub repo (needs gh)
 #
 # Works on Linux and macOS (bash 3.2+, perl, git).
 
@@ -19,6 +19,8 @@ Options:
   -t, --title TEXT        List topic in Title Case, without "Awesome" (e.g. "Note Apps")
   -d, --description TEXT  One objective sentence describing the topic (not the list)
   -i, --intro TEXT        Optional extra line under the description (how entries were tested, etc.)
+  -k, --topics LIST       Category topics for grouping lists, comma-separated (e.g. "ai, self-hosted").
+                          The repo always also gets the topics "awesome" and "awesome-list".
   -o, --owner NAME        GitHub user or organization (default: detected from gh or git)
   -n, --name NAME         Repository name (default: awesome-<title-slug>)
   -c, --contact TEXT      How to reach the maintainer, used in code-of-conduct.md
@@ -34,7 +36,7 @@ USAGE
 
 die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 
-TITLE="" DESCRIPTION="" INTRO="" OWNER="" NAME="" CONTACT="" TARGET=""
+TITLE="" DESCRIPTION="" INTRO="" TOPICS="" OWNER="" NAME="" CONTACT="" TARGET=""
 IN_PLACE=0 CREATE=0 YES=0
 
 while [ $# -gt 0 ]; do
@@ -42,6 +44,7 @@ while [ $# -gt 0 ]; do
 		-t|--title) TITLE="${2:-}"; shift 2 ;;
 		-d|--description) DESCRIPTION="${2:-}"; shift 2 ;;
 		-i|--intro) INTRO="${2:-}"; shift 2 ;;
+		-k|--topics) TOPICS="${2:-}"; shift 2 ;;
 		-o|--owner) OWNER="${2:-}"; shift 2 ;;
 		-n|--name) NAME="${2:-}"; shift 2 ;;
 		-c|--contact) CONTACT="${2:-}"; shift 2 ;;
@@ -98,6 +101,17 @@ case "$DESCRIPTION" in
 esac
 
 ask INTRO "Optional intro line (enter to skip)" ""
+ask TOPICS "Category topics, comma-separated (e.g. ai, self-hosted)" ""
+# Normalize to valid GitHub topics: lowercase, letters/digits/hyphens, at most 50 characters, no duplicates.
+CATEGORY_TOPICS=()
+for t in $(printf '%s' "$TOPICS" | tr ',' ' '); do
+	t="$(slugify "$t" | cut -c1-50)"
+	case " awesome awesome-list ${CATEGORY_TOPICS[*]:-} " in *" $t "*) continue ;; esac
+	[ -n "$t" ] && CATEGORY_TOPICS+=("$t")
+done
+ALL_TOPICS=(awesome awesome-list ${CATEGORY_TOPICS[@]+"${CATEGORY_TOPICS[@]}"})
+TOPIC_FLAGS=""
+for t in "${ALL_TOPICS[@]}"; do TOPIC_FLAGS="$TOPIC_FLAGS --add-topic $t"; done
 ask OWNER "GitHub owner" "$(detect_owner)"
 [ -n "$OWNER" ] || OWNER="{{OWNER}}"
 ask NAME "Repository name" "awesome-$(slugify "$TITLE")"
@@ -122,7 +136,7 @@ fi
 mkdir -p "$DEST/.github/workflows"
 cp "$TEMPLATE_DIR"/scripts/workflows/*.yml "$DEST/.github/workflows/"
 rm -f "$DEST/.github/README.md" "$DEST/PROMPT.md"
-rm -rf "$DEST/scripts"
+rm -rf "$DEST/scripts" "$DEST/index"
 
 # Fill in placeholders. Values are passed through the environment so any characters are safe.
 export P_TITLE="$TITLE" P_DESCRIPTION="$DESCRIPTION" P_INTRO="$INTRO" P_OWNER="$OWNER" \
@@ -149,7 +163,8 @@ if [ "$CREATE" -eq 1 ]; then
 	[ "$IN_PLACE" -eq 0 ] || die "--create only works when copying to a new directory"
 	gh repo create "$OWNER/$NAME" --public --source . --push \
 		--description "$DESCRIPTION" --homepage "https://github.com/$OWNER/$NAME#readme"
-	gh repo edit "$OWNER/$NAME" --add-topic awesome --add-topic awesome-list --add-topic "$(slugify "$TITLE")"
+	# shellcheck disable=SC2086 # TOPIC_FLAGS is a list of flags
+	gh repo edit "$OWNER/$NAME" $TOPIC_FLAGS
 fi
 
 remaining="$(grep -rnE '\{\{[A-Z_]+\}\}' --include='*.md' . 2>/dev/null || true)"
@@ -165,9 +180,13 @@ Next steps:
 DONE
 if [ "$CREATE" -eq 0 ]; then
 	cat <<DONE
-  4. Publish:  gh repo create $OWNER/$NAME --public --source . --push
-               gh repo edit $OWNER/$NAME --add-topic awesome --add-topic awesome-list
+  4. Publish (the description and topics are what the lists index uses):
+       gh repo create $OWNER/$NAME --public --source . --push --description "$DESCRIPTION" --homepage "https://github.com/$OWNER/$NAME#readme"
+       gh repo edit $OWNER/$NAME$TOPIC_FLAGS
 DONE
+fi
+if [ ${#CATEGORY_TOPICS[@]} -eq 0 ]; then
+	printf '\nNo category topics given: add some with gh repo edit --add-topic so the index can group this list.\n'
 fi
 if [ -n "$remaining" ]; then
 	printf '\nPlaceholders still to fill in:\n%s\n' "$remaining"
