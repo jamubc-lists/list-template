@@ -121,7 +121,7 @@ fi
 # Install the GitHub Actions workflows (kept outside .github/ in the template), then remove template-only files.
 mkdir -p "$DEST/.github/workflows"
 cp "$TEMPLATE_DIR"/scripts/workflows/*.yml "$DEST/.github/workflows/"
-rm -f "$DEST/.github/README.md"
+rm -f "$DEST/.github/README.md" "$DEST/PROMPT.md"
 rm -rf "$DEST/scripts"
 
 # Fill in placeholders. Values are passed through the environment so any characters are safe.
