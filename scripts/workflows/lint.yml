@@ -1,0 +1,31 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  awesome-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # awesome-lint needs the full history to check the repository's age
+      # Everything below is skipped while .github/README.md (the template guide) exists (i.e. in the template repository itself).
+      - uses: actions/setup-node@v4
+        if: hashFiles('.github/README.md') == ''
+        with:
+          node-version: lts/*
+      - name: Check for leftover template placeholders
+        if: hashFiles('.github/README.md') == ''
+        run: |
+          if grep -rnE '\{\{[A-Z_]+\}\}' --include='*.md' .; then
+            echo "::error::Template placeholders are still present. Run scripts/new-list.sh or replace them by hand."
+            exit 1
+          fi
+      - name: awesome-lint
+        if: hashFiles('.github/README.md') == ''
+        run: npx awesome-lint
