@@ -10,7 +10,7 @@
 
 ---
 
-Turn the list above into an awesome list using the template at https://github.com/jamubc/my-lists-template. Copy the "Item" block once per item; every field except Name is optional.
+Turn the list above into an awesome list using the template at https://github.com/jamubc-lists/list-template. Copy the "Item" block once per item; every field except Name is optional.
 
 1. Clone the template and run `scripts/new-list.sh -y -t "<Title>" -d "<Description>" -k "<category>"` from it. If no description is given, write a one-sentence, objective description of the topic (not of the list) and use that. For the category, choose one short, broad, lowercase GitHub topic for the subject (such as `ai`, `self-hosted`, `productivity` or `dev-tools`), reusing a category the user's other lists already have when one fits.
 2. In the new list's `readme.md`, replace all the example content with the items:

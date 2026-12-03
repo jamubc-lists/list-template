@@ -9,7 +9,7 @@ The layout follows the [awesome manifesto](https://github.com/sindresorhus/aweso
 Copy-paste this to your agent to get started:
 
 ```text
-Help me make an awesome list with the template at https://github.com/jamubc/my-lists-template: read its PROMPT.md, give me the fill-in part above the divider to complete, then follow the instructions below it.
+Help me make an awesome list with the template at https://github.com/jamubc-lists/list-template: read its PROMPT.md, give me the fill-in part above the divider to complete, then follow the instructions below it.
 ```
 
 > You're reading `.github/README.md`, the template's guide. GitHub shows it in place of `readme.md` on this repository. The bootstrap script deletes it, and from then on `readme.md` (the list itself) is the front page.
@@ -19,8 +19,8 @@ Help me make an awesome list with the template at https://github.com/jamubc/my-l
 Clone this template once, then create a new list whenever you need one:
 
 ```sh
-git clone https://github.com/jamubc/my-lists-template.git
-cd my-lists-template
+git clone https://github.com/jamubc-lists/list-template.git
+cd list-template
 
 # Prompts for the title, description, etc. and creates ../awesome-note-apps as a fresh git repo
 scripts/new-list.sh -t "Note Apps" -d "Applications for writing and organizing personal notes."
