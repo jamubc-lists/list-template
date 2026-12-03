@@ -6,34 +6,11 @@ The layout follows the [awesome manifesto](https://github.com/sindresorhus/aweso
 
 ## Quick Start with AI
 
-Copy-paste this to your agent to get started. Fill in the title, then copy the Item block once for each thing you want on the list (the same prompt is in [PROMPT.md](../PROMPT.md)):
+Copy-paste this to your agent to get started:
 
-````md
-# New List
-
-**Title:** ____________
-**Description (optional):** ____________
-
-### Item
-- **Name:** ____________
-- **Link:** ____________
-- **Notes:** ____________
-
----
-
-Turn the list above into an awesome list using the template at https://github.com/jamubc/my-lists-template. Copy the "Item" block once per item; every field except Name is optional.
-
-1. Clone the template and run `scripts/new-list.sh -y -t "<Title>" -d "<Description>"` from it. If no description is given, write a one-sentence, objective description of the topic (not of the list) and use that.
-2. In the new list's `readme.md`, replace all the example content with the items:
-   - Sort the items into a few sensible categories. Use a single category if there are only a few items. Keep `Contents` in sync with the headings.
-   - Write each entry as `- [Name](Link) - Description.`. Base the description on the notes, keep it short and objective, start it uppercase and end it with a period. If an item has no link, find its official page. If you can't find one, ask.
-   - Include the Comparison section only if the notes give comparable details for several items. Choose columns that fit the topic, add a final Verdict column for the author's opinions from the notes, and mark the clear favourite, if any, with **My pick.** Otherwise delete the section and its `Contents` link.
-   - If the notes say how the items were tested or chosen, say so in one line under the description.
-3. Remove the leftover `<!-- -->` hint comments and anything left from the examples.
-4. Run `npx awesome-lint` and fix every error.
-5. Never invent facts, prices or links. If the notes don't say something, leave it out.
-6. Show the final `readme.md` and say where the list was created. Ask the user for feedback, and offer to publish it for them.
-````
+```text
+Help me make an awesome list with the template at https://github.com/jamubc/my-lists-template: read its PROMPT.md, give me the fill-in part above the divider to complete, then follow the instructions below it.
+```
 
 > You're reading `.github/README.md`, the template's guide. GitHub shows it in place of `readme.md` on this repository. The bootstrap script deletes it, and from then on `readme.md` (the list itself) is the front page.
 
