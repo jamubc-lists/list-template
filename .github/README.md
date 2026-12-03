@@ -4,6 +4,14 @@ A starter kit for publishing **awesome lists**: curated, opinionated lists of th
 
 The layout follows the [awesome manifesto](https://github.com/sindresorhus/awesome/blob/main/awesome.md) and the [submission checklist](https://github.com/sindresorhus/awesome/blob/main/pull_request_template.md) used by [sindresorhus/awesome](https://github.com/sindresorhus/awesome), and it is checked by [awesome-lint](https://github.com/sindresorhus/awesome-lint). A list made from it can be submitted to the main Awesome list once it's 30 days old.
 
+## Quick Start with AI
+
+Copy-paste this to your agent to get started:
+
+```text
+Help me make an awesome list with the template at https://github.com/jamubc/my-lists-template: read its PROMPT.md, give me the fill-in part above the divider to complete, then follow the instructions below it.
+```
+
 > You're reading `.github/README.md`, the template's guide. GitHub shows it in place of `readme.md` on this repository. The bootstrap script deletes it, and from then on `readme.md` (the list itself) is the front page.
 
 ## Quick Start
@@ -24,7 +32,7 @@ scripts/new-list.sh -t "Note Apps" -d "Applications for writing and organizing p
 Other ways to start:
 
 - **GitHub "Use this template" button**: click **Use this template → Create a new repository** at the top of this page and name the new repo `awesome-name-of-list`. Clone it, run `scripts/new-list.sh --in-place`, then commit and push the result. `--in-place` doesn't commit for you.
-- **By hand**: copy the files, replace every `{{PLACEHOLDER}}`, move `scripts/workflows/*.yml` to `.github/workflows/`, and delete `.github/README.md` and `scripts/`.
+- **By hand**: copy the files, replace every `{{PLACEHOLDER}}`, move `scripts/workflows/*.yml` to `.github/workflows/`, and delete `.github/README.md`, `PROMPT.md` and `scripts/`.
 
 Run `scripts/new-list.sh --help` to see every option.
 
@@ -41,6 +49,7 @@ Run `scripts/new-list.sh --help` to see every option.
 | `.github/ISSUE_TEMPLATE/` | Forms for suggesting an entry and reporting an outdated entry. |
 | `.github/pull_request_template.md` | Checklist for contributors. |
 | `scripts/new-list.sh` | Bootstrap script. It is template-only and removed from new lists. |
+| `PROMPT.md` | Fill-in prompt for creating a list with an AI agent. It is template-only and removed from new lists. |
 
 The workflows live in `scripts/workflows/` so they don't run in the template repo. The bootstrap script copies them into `.github/workflows/` of each new list. If you set up a list by hand, move them there yourself. As a safeguard, they also skip themselves while `.github/README.md` exists.
 
