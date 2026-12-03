@@ -4,6 +4,37 @@ A starter kit for publishing **awesome lists**: curated, opinionated lists of th
 
 The layout follows the [awesome manifesto](https://github.com/sindresorhus/awesome/blob/main/awesome.md) and the [submission checklist](https://github.com/sindresorhus/awesome/blob/main/pull_request_template.md) used by [sindresorhus/awesome](https://github.com/sindresorhus/awesome), and it is checked by [awesome-lint](https://github.com/sindresorhus/awesome-lint). A list made from it can be submitted to the main Awesome list once it's 30 days old.
 
+## Quick Start with AI
+
+Copy-paste this to your agent to get started. Fill in the title, then copy the Item block once for each thing you want on the list (the same prompt is in [PROMPT.md](../PROMPT.md)):
+
+````md
+# New List
+
+**Title:** ____________
+**Description (optional):** ____________
+
+### Item
+- **Name:** ____________
+- **Link:** ____________
+- **Notes:** ____________
+
+---
+
+Turn the list above into an awesome list using the template at https://github.com/jamubc/my-lists-template. Copy the "Item" block once per item; every field except Name is optional.
+
+1. Clone the template and run `scripts/new-list.sh -y -t "<Title>" -d "<Description>"` from it. If no description is given, write a one-sentence, objective description of the topic (not of the list) and use that.
+2. In the new list's `readme.md`, replace all the example content with the items:
+   - Sort the items into a few sensible categories. Use a single category if there are only a few items. Keep `Contents` in sync with the headings.
+   - Write each entry as `- [Name](Link) - Description.`. Base the description on the notes, keep it short and objective, start it uppercase and end it with a period. If an item has no link, find its official page. If you can't find one, ask.
+   - Include the Comparison section only if the notes give comparable details for several items. Choose columns that fit the topic, add a final Verdict column for the author's opinions from the notes, and mark the clear favourite, if any, with **My pick.** Otherwise delete the section and its `Contents` link.
+   - If the notes say how the items were tested or chosen, say so in one line under the description.
+3. Remove the leftover `<!-- -->` hint comments and anything left from the examples.
+4. Run `npx awesome-lint` and fix every error.
+5. Never invent facts, prices or links. If the notes don't say something, leave it out.
+6. Show the final `readme.md` and say where the list was created. Ask the user for feedback, and offer to publish it for them.
+````
+
 > You're reading `.github/README.md`, the template's guide. GitHub shows it in place of `readme.md` on this repository. The bootstrap script deletes it, and from then on `readme.md` (the list itself) is the front page.
 
 ## Quick Start
@@ -24,7 +55,7 @@ scripts/new-list.sh -t "Note Apps" -d "Applications for writing and organizing p
 Other ways to start:
 
 - **GitHub "Use this template" button**: click **Use this template → Create a new repository** at the top of this page and name the new repo `awesome-name-of-list`. Clone it, run `scripts/new-list.sh --in-place`, then commit and push the result. `--in-place` doesn't commit for you.
-- **By hand**: copy the files, replace every `{{PLACEHOLDER}}`, move `scripts/workflows/*.yml` to `.github/workflows/`, and delete `.github/README.md` and `scripts/`.
+- **By hand**: copy the files, replace every `{{PLACEHOLDER}}`, move `scripts/workflows/*.yml` to `.github/workflows/`, and delete `.github/README.md`, `PROMPT.md` and `scripts/`.
 
 Run `scripts/new-list.sh --help` to see every option.
 
@@ -41,6 +72,7 @@ Run `scripts/new-list.sh --help` to see every option.
 | `.github/ISSUE_TEMPLATE/` | Forms for suggesting an entry and reporting an outdated entry. |
 | `.github/pull_request_template.md` | Checklist for contributors. |
 | `scripts/new-list.sh` | Bootstrap script. It is template-only and removed from new lists. |
+| `PROMPT.md` | Fill-in prompt for creating a list with an AI agent. It is template-only and removed from new lists. |
 
 The workflows live in `scripts/workflows/` so they don't run in the template repo. The bootstrap script copies them into `.github/workflows/` of each new list. If you set up a list by hand, move them there yourself. As a safeguard, they also skip themselves while `.github/README.md` exists.
 
