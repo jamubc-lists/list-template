@@ -11,11 +11,11 @@ jobs:
   awesome-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0 # awesome-lint needs the full history to check the repository's age
       # Everything below is skipped while .github/README.md (the template guide) exists (i.e. in the template repository itself).
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: hashFiles('.github/README.md') == ''
         with:
           node-version: lts/*

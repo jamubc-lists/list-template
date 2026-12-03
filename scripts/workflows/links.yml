@@ -15,7 +15,7 @@ jobs:
   links:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       # Skipped while .github/README.md (the template guide) exists (i.e. in the template repository itself).
       - name: Check links
         id: lychee
@@ -26,7 +26,7 @@ jobs:
           fail: ${{ github.event_name == 'pull_request' }}
       - name: Open an issue for broken links
         if: ${{ github.event_name == 'schedule' && steps.lychee.outputs.exit_code != '' && steps.lychee.outputs.exit_code != '0' }}
-        uses: peter-evans/create-issue-from-file@v5
+        uses: peter-evans/create-issue-from-file@v6
         with:
           title: Broken links found
           content-filepath: ./lychee/out.md
