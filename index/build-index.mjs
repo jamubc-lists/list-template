@@ -75,15 +75,23 @@ export function render(lists, config = {}) {
 		for (const h of headings) {
 			out.push(`## ${h}`, '');
 			const entries = groups.get(h).sort((a, b) => a.title.localeCompare(b.title));
-			for (const l of entries) {
-				const desc = sentence(l.description);
-				out.push(`- [${l.title}](${l.url}#readme)${desc ? ` - ${desc}` : ''}`);
-			}
+			for (const l of entries) out.push(entry(l));
 			out.push('');
 		}
 	}
 	out.push(END);
 	return out.join('\n');
+}
+
+const entry = (l) => {
+	const desc = sentence(l.description);
+	return `- [${l.title}](${l.url}#readme)${desc ? ` - ${desc}` : ''}`;
+};
+
+export function renderRecent(lists) {
+	const recent = lists.filter((l) => !l.archived).sort((a, b) => b.updated.localeCompare(a.updated));
+	const body = recent.length === 0 ? ['No lists yet.'] : recent.map(entry);
+	return [START, NOTE, '', ...body, '', END].join('\n');
 }
 
 export function replaceSection(readme, section) {
@@ -125,6 +133,7 @@ async function fetchLists(owner, self, exclude, token) {
 			description: repo.description,
 			topics: repo.topics || [],
 			archived: repo.archived,
+			updated: repo.pushed_at || '',
 		});
 	}
 	return lists;
@@ -143,13 +152,13 @@ async function main() {
 
 	const config = JSON.parse(await readFile(path.join(dir, 'index.config.json'), 'utf8').catch(() => '{}'));
 	const lists = await fetchLists(owner, repoName || path.basename(dir), config.exclude || [], process.env.GITHUB_TOKEN);
-	const section = render(lists, config);
+	const section = args.includes('--recent') ? renderRecent(lists) : render(lists, config);
 
 	if (args.includes('--dry-run')) {
 		console.log(section);
 		return;
 	}
-	const readmePath = path.join(dir, 'readme.md');
+	const readmePath = arg('--readme') ? path.resolve(arg('--readme')) : path.join(dir, 'readme.md');
 	const before = await readFile(readmePath, 'utf8');
 	const after = replaceSection(before, section);
 	if (after !== before) await writeFile(readmePath, after);

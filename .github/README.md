@@ -77,6 +77,7 @@ That creates `your-org/lists`, whose readme is generated every day by a GitHub A
 - Forks, template repositories, private repositories and the index itself are skipped.
 - `index.config.json` renames headings (`"ai": "AI"`) and hides lists (`"exclude": ["awesome-old-list"]`).
 - Everything in the index readme outside the `<!-- index:start -->` and `<!-- index:end -->` markers is yours to edit.
+- `node build-index.mjs --recent --readme <file>` writes one list, most recently pushed first, into the markers of another readme. The organization profile (`<owner>/.github`, `profile/README.md`) can use it from an hourly workflow to show the newest lists on the organization page.
 
 Because every list is created the same way, every entry in the index has the same shape, with no extra work.
 
