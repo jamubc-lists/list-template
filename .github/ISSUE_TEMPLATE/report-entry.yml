@@ -1,0 +1,19 @@
+name: Report an outdated entry
+description: An entry is broken, abandoned, mis-described or no longer recommended.
+title: "Update "
+labels: ["outdated"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: Name of the entry in the list.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Broken link, archived repository, pricing change, better alternative, etc.
+    validations:
+      required: true
